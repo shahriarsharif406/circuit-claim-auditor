@@ -1,6 +1,8 @@
 import streamlit as st
 import plotly.graph_objects as go
+import streamlit.components.v1 as components
 from auditor import Auditor
+import neuron3d
 
 st.set_page_config(page_title="Circuit Claim Auditor", page_icon="🧪", layout="wide")
 
@@ -37,8 +39,16 @@ PRESETS = {
 def card(cls, big, small):
     st.markdown(f'<div class="card {cls}"><div class="big">{big}</div><div class="small">{small}</div></div>', unsafe_allow_html=True)
 
-def draw(paths, removed=(), title=""):
-    """Layered layout: column = hop index. Only drawn from the Relate result rows."""
+def draw(paths, removed=(), title="", before=None, src=None, dst=None, key="v"):
+    """Draw the Relate result rows: as 3D neurons (default) or a flat layered map."""
+    view = st.radio("View", ["3D neurons", "Flat map"], horizontal=True, key="view_" + key, label_visibility="collapsed")
+    if view == "3D neurons":
+        scene = neuron3d.build_scene(paths, A.neurons, ROLE_COL, removed=removed, before_paths=before, src=src, dst=dst)
+        components.html(neuron3d.scene_html(scene, ROLE_COL), height=580)
+        st.caption("Each cell is drawn as a neuron (soma + branches); the branch shapes are decorative, not real morphology. "
+                   "Tubes are the structural hops returned by Relate: amber with arrowhead = chemical synapse, green with ring = gap junction. "
+                   "Colour = coarse role: sensory, interneuron, motor.")
+        return
     fig = go.Figure()
     layers = {}
     for p in paths:
@@ -101,7 +111,7 @@ with tab1:
         with k1: card("c1", res["hop_count"], "fewest hops")
         with k2: card("c2", res["n_paths"], f"shortest paths (showing {len(res['paths'])})")
         with k3: card("c3", b[0]["neuron"] if b else "—", f"most-shared middle neuron ({b[0]['paths_through']} of {res['n_paths']} paths)" if b else "direct connection")
-        draw(res["paths"], title=f"{src} → {dst}")
+        draw(res["paths"], title=f"{src} → {dst}", src=src, dst=dst, key="t1")
         st.dataframe([{"path": " → ".join(p["neurons"]), "synapses per hop": " · ".join(p["hops"]), "total synapses": p["total_synapses"]} for p in res["paths"]], width="stretch", hide_index=True)
         st.caption("Paths are ranked by total synapse count for reading only; Relate's shortest-path search minimises hops, not synapse weight. A route that exists both as a chemical synapse and as a gap junction is counted as two paths.")
         with st.expander("Show the Cypher"):
@@ -123,7 +133,7 @@ with tab2:
         if not Af["n_paths"]:
             st.error(f"After removing {', '.join(pick)}, no directed structural path remains from {src} to {dst}.")
         else:
-            draw(Af["paths"], title=f"Remaining paths after removing {', '.join(pick)}")
+            draw(Af["paths"], removed=pick, before=A.paths(src, dst, limit=25)[0]["paths"], src=src, dst=dst, title=f"Remaining paths after removing {', '.join(pick)}", key="t2")
         st.markdown("**Investigation report**")
         verdict = ("no structural path remains" if not Af["n_paths"] else
                    f"{Af['n_paths']} of {B['n_paths']} shortest paths remain at {Af['hop_count']} hops" if Af["hop_count"] == B["hop_count"] else
