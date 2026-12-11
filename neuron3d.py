@@ -183,7 +183,7 @@ DATA.edges.forEach((e,idx)=>{
 const box=new THREE.Box3();DATA.nodes.forEach(n=>box.expandByPoint(new THREE.Vector3(...n.p)));
 const ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
 root.position.sub(ctr);
-let th=0,ph_=1.38,auto=true,dist=Math.max(size.x*.95,size.y*1.5,9)+5;
+let th=0,ph_=1.38,auto=true,dist=Math.max((size.x+5)/1.4,(size.y+4.5)/.77,7);
 const baseDist=dist;
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();
