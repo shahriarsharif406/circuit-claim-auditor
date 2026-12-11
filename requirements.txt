@@ -1,0 +1,4 @@
+relate-db==1.6.0
+streamlit>=1.50
+plotly>=5.20
+numpy>=1.26

@@ -1,0 +1,303 @@
+name,cell_type,role,description
+ADAL,Layer 3 interneuron,inter,Anterior Process from Deirid Commissure A Left
+ADAR,Layer 3 interneuron,inter,Anterior Process from Deirid Commissure A Right
+ADEL,Mechanosensory,sensory,Anterior DEirid Neuron Left
+ADER,Mechanosensory,sensory,Anterior DEirid Neuron Right
+ADFL,Amphid,sensory,Amphid Dual Ciliated Ending F Left
+ADFR,Amphid,sensory,Amphid Dual Ciliated Ending F Right
+ADLL,"Amphid, nociceptive",sensory,Amphid Dual Ciliated Ending L Left
+ADLR,"Amphid, nociceptive",sensory,Amphid Dual Ciliated Ending L Right
+AFDL,Amphid,sensory,Amphid Finger-like Endings D Left
+AFDR,Amphid,sensory,Amphid Finger-like Endings D Right
+AIAL,Layer 3 interneuron,inter,Anterior Interneuron A Left
+AIAR,Layer 3 interneuron,inter,Anterior Interneuron A Right
+AIBL,Layer 2 interneuron,inter,Anterior Interneuron B Left
+AIBR,Layer 2 interneuron,inter,Anterior Interneuron B Right
+AIML,Category 4 interneuron,inter,Anterior Interneuron M Left
+AIMR,Category 4 interneuron,inter,Anterior Interneuron M Right
+AINL,Category 4 interneuron,inter,Anterior Interneuron N Left
+AINR,Category 4 interneuron,inter,Anterior Interneuron N Right
+AIYL,Layer 3 interneuron,inter,Anterior Interneuron Y Left
+AIYR,Layer 3 interneuron,inter,Anterior Interneuron Y Right
+AIZL,Layer 3 interneuron,inter,Anterior Interneuron Z Left
+AIZR,Layer 3 interneuron,inter,Anterior Interneuron Z Right
+ALA,Layer 3 interneuron,inter,Anterior Lateral Neuron A
+ALML,Mechanosensory,sensory,Anterior Lateral Microtubule Neuron Left
+ALMR,Mechanosensory,sensory,Anterior Lateral Microtubule Neuron Right
+ALNL,Touch,sensory,Anterior Lateral Neuron N Left
+ALNR,Touch,sensory,Anterior Lateral Neuron N Right
+AQR,Touch,sensory,"Anterior, Q-cell Derived Receptor"
+AS1,Ventral cord motor neuron,motor,A-type Short Motor Neuron 1
+AS10,Ventral cord motor neuron,motor,A-type Short Motor Neuron 10
+AS11,Ventral cord motor neuron,motor,A-type Short Motor Neuron 11
+AS2,Ventral cord motor neuron,motor,A-type Short Motor Neuron 2
+AS3,Ventral cord motor neuron,motor,A-type Short Motor Neuron 3
+AS4,Ventral cord motor neuron,motor,A-type Short Motor Neuron 4
+AS5,Ventral cord motor neuron,motor,A-type Short Motor Neuron 5
+AS6,Ventral cord motor neuron,motor,A-type Short Motor Neuron 6
+AS7,Ventral cord motor neuron,motor,A-type Short Motor Neuron 7
+AS8,Ventral cord motor neuron,motor,A-type Short Motor Neuron 8
+AS9,Ventral cord motor neuron,motor,A-type Short Motor Neuron 9
+ASEL,Amphid,sensory,Amphid Single Cilium E Left
+ASER,Amphid,sensory,Amphid Single Cilium E Right
+ASGL,Amphid,sensory,Amphid Single Cilium G Left
+ASGR,Amphid,sensory,Amphid Single Cilium G Right
+ASHL,"Amphid, nociceptive",sensory,Amphid Single Cilium H Left
+ASHR,"Amphid, nociceptive",sensory,Amphid Single Cilium H Right
+ASIL,Amphid,sensory,Amphid Single Cilium I Left
+ASIR,Amphid,sensory,Amphid Single Cilium I Right
+ASJL,Amphid,sensory,Amphid Single Cilium J Left
+ASJR,Amphid,sensory,Amphid Single Cilium J Right
+ASKL,Amphid,sensory,Amphid Single Cilium K Left
+ASKR,Amphid,sensory,Amphid Single Cilium K Right
+AUAL,Layer 3 interneuron,inter,Amphid-associated Unknown Receptor A Left
+AUAR,Layer 3 interneuron,inter,Amphid-associated Unknown Receptor A Right
+AVAL,Layer 1 interneuron,inter,Anterior Ventral Process A Left
+AVAR,Layer 1 interneuron,inter,Anterior Ventral Process A Right
+AVBL,Layer 1 interneuron,inter,Anterior Ventral Process B Left
+AVBR,Layer 1 interneuron,inter,Anterior Ventral Process B Right
+AVDL,Layer 2 interneuron,inter,Anterior Ventral Process D Left
+AVDR,Layer 2 interneuron,inter,Anterior Ventral Process D Right
+AVEL,Layer 1 interneuron,inter,Anterior Ventral Process E Left
+AVER,Layer 1 interneuron,inter,Anterior Ventral Process E Right
+AVFL,Layer 3 interneuron,inter,Anterior Ventral Process F Left
+AVFR,Layer 3 interneuron,inter,Anterior Ventral Process F Right
+AVG,Layer 3 interneuron,inter,Anterior Ventral Process G
+AVHL,Layer 3 interneuron,inter,Anterior Ventral Process H Left
+AVHR,Layer 3 interneuron,inter,Anterior Ventral Process H Right
+AVJL,Layer 2 interneuron,inter,Anterior Ventral Process J Left
+AVJR,Layer 2 interneuron,inter,Anterior Ventral Process J Right
+AVKL,Layer 2 interneuron,inter,Anterior Ventral Process K Left
+AVKR,Layer 2 interneuron,inter,Anterior Ventral Process K Right
+AVL,Layer 2 interneuron,inter,Anterior Ventral Process L
+AVM,Mechanosensory,sensory,Anterior Ventral Microtubule Neuron
+AWAL,Amphid,sensory,Amphid Wing Neuron A Left
+AWAR,Amphid,sensory,Amphid Wing Neuron A Right
+AWBL,Amphid,sensory,Amphid Wing Neuron B Left
+AWBR,Amphid,sensory,Amphid Wing Neuron B Right
+AWCL,Amphid,sensory,Amphid Wing Neuron C Left
+AWCR,Amphid,sensory,Amphid Wing Neuron C Right
+BAGL,"O2, CO2, social signals, touch",sensory,BAG-like Dendritic Ending Left
+BAGR,"O2, CO2, social signals, touch",sensory,BAG-like Dendritic Ending Right
+BDUL,Layer 3 interneuron,inter,"Black Vesicles, Deirid Locale, Unknown Function Left"
+BDUR,Layer 3 interneuron,inter,"Black Vesicles, Deirid Locale, Unknown Function Right"
+CANL,Canal neuron,other,Excretory CANal-associated Neuron Left
+CANR,Canal neuron,other,Excretory CANal-associated Neuron Right
+CEPDL,Cephalic,sensory,CEPhalic Sensory Neuron Dorsal Left
+CEPDR,Cephalic,sensory,CEPhalic Sensory Neuron Dorsal Right
+CEPVL,Cephalic,sensory,CEPhalic Sensory Neuron Ventral Left
+CEPVR,Cephalic,sensory,CEPhalic Sensory Neuron Ventral Right
+DA1,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 1
+DA2,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 2
+DA3,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 3
+DA4,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 4
+DA5,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 5
+DA6,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 6
+DA7,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 7
+DA8,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 8
+DA9,Ventral cord motor neuron,motor,Dorsal A-type Motor Neuron 9
+DB1,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 1
+DB2,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 2
+DB3,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 3/1
+DB4,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 4
+DB5,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 5
+DB6,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 6
+DB7,Ventral cord motor neuron,motor,Dorsal B-type Motor Neuron 7
+DD1,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 1
+DD2,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 2
+DD3,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 3
+DD4,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 4
+DD5,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 5
+DD6,Ventral cord motor neuron,motor,Dorsal D-type Motor Neuron 6
+DVA,Mechanosensory,sensory,Dorsorectal Ganglion Ventral Process A
+DVB,Layer 3 interneuron,inter,Dorsorectal Ganglion Ventral Process B
+DVC,Layer 2 interneuron,inter,Dorsorectal Ganglion Ventral Process C
+FLPL,Mechanosensory,sensory,FLaP-like Dendritic Ending Left
+FLPR,Mechanosensory,sensory,FLaP-like Dendritic Ending Right
+HSNL,Hermaphrodite specific motor neuron,motor,Hermaphrodite-Specific Neuron Left
+HSNR,Hermaphrodite specific motor neuron,motor,Hermaphrodite-Specific Neuron Right
+I1L,Pharyngeal interneuron,inter,Interneuron 1 (pharynx) Left
+I1R,Pharyngeal interneuron,inter,Interneuron 1 (pharynx) Right
+I2L,Pharyngeal interneuron,inter,Interneuron 2 (pharynx) Left
+I2R,Pharyngeal interneuron,inter,Interneuron 2 (pharynx) Right
+I3,Pharyngeal interneuron,inter,Interneuron 3 (pharynx)
+I4,Pharyngeal interneuron,inter,Interneuron 4 (pharynx)
+I5,Pharyngeal interneuron,inter,Interneuron 5 (pharynx)
+I6,Pharyngeal interneuron,inter,Interneuron 6 (pharynx)
+IL1DL,Cephalic,sensory,Inner Labial 1 Dorsal Left
+IL1DR,Cephalic,sensory,Inner Labial 1 Dorsal Right
+IL1L,Cephalic,sensory,Inner Labial 1 Left
+IL1R,Cephalic,sensory,Inner Labial 1 Right
+IL1VL,Cephalic,sensory,Inner Labial 1 Ventral Left
+IL1VR,Cephalic,sensory,Inner Labial 1 Ventral Right
+IL2DL,Cephalic,sensory,Inner Labial 2 Dorsal Left
+IL2DR,Cephalic,sensory,Inner Labial 2 Dorsal Right
+IL2L,Cephalic,sensory,Inner Labial 2 Left
+IL2R,Cephalic,sensory,Inner Labial 2 Right
+IL2VL,Cephalic,sensory,Inner Labial 2 Ventral Left
+IL2VR,Cephalic,sensory,Inner Labial 2 Ventral Right
+LUAL,Layer 3 interneuron,inter,LUmbar Ganglion A Left
+LUAR,Layer 3 interneuron,inter,LUmbar Ganglion A Right
+M1,Pharyngeal motor neuron,motor,Motor Neuron 1 (pharynx)
+M2L,Pharyngeal motor neuron,motor,Motor Neuron 2 (pharynx) Left
+M2R,Pharyngeal motor neuron,motor,Motor Neuron 2 (pharynx) Right
+M3L,Pharyngeal motor neuron,motor,Motor Neuron 3 (pharynx) Left
+M3R,Pharyngeal motor neuron,motor,Motor Neuron 3 (pharynx) Right
+M4,Pharyngeal motor neuron,motor,Motor Neuron 4 (pharynx)
+M5,Pharyngeal motor neuron,motor,Motor Neuron 5 (pharynx)
+MCL,Pharyngeal polymodal neuron,sensory,Marginal Cell Neuron (pharynx) Left
+MCR,Pharyngeal polymodal neuron,sensory,Marginal Cell Neuron (pharynx) Right
+MI,Pharyngeal polymodal neuron,sensory,Motor/Interneuron (pharynx)
+NSML,Pharyngeal polymodal neuron,sensory,NeuroSecretory Motor Neuron (pharynx) Left
+NSMR,Pharyngeal polymodal neuron,sensory,NeuroSecretory Motor Neuron (pharynx) Right
+OLLL,Cephalic,sensory,Outer Labial Lateral Dendrite Left
+OLLR,Cephalic,sensory,Outer Labial Lateral Dendrite Right
+OLQDL,Cephalic,sensory,Outer Labial Quadrant Dendrite Dorsal Left
+OLQDR,Cephalic,sensory,Outer Labial Quadrant Dendrite Dorsal Right
+OLQVL,Cephalic,sensory,Outer Labial Quadrant Dendrite Ventral Left
+OLQVR,Cephalic,sensory,Outer Labial Quadrant Dendrite Ventral Right
+PDA,Ventral cord motor neuron,motor,Preanal Cell Body Dorsal Axon A
+PDB,Ventral cord motor neuron,motor,Preanal Cell Body Dorsal Axon B
+PDEL,Mechanosensory,sensory,Posterior DEirid Left
+PDER,Mechanosensory,sensory,Posterior DEirid Right
+PHAL,Phasmid,sensory,PHasmid Neuron A Left
+PHAR,Phasmid,sensory,PHasmid Neuron A Right
+PHBL,Phasmid,sensory,PHasmid Neuron B Left
+PHBR,Phasmid,sensory,PHasmid Neuron B Right
+PHCL,Phasmid,sensory,PHasmid Neuron C Left
+PHCR,Phasmid,sensory,PHasmid Neuron C Right
+PLML,Mechanosensory,sensory,Posterior Lateral Microtubule Neuron Left
+PLMR,Mechanosensory,sensory,Posterior Lateral Microtubule Neuron Right
+PLNL,Touch,sensory,Posterior Lateral N Left
+PLNR,Touch,sensory,Posterior Lateral N Right
+PQR,Touch,sensory,Posterior Q-cell Derived Receptor
+PVCL,Layer 1 interneuron,inter,Posterior Ventral Process C Left
+PVCR,Layer 1 interneuron,inter,Posterior Ventral Process C Right
+PVDL,Mechanosensory,sensory,Posterior Ventral Process D Left
+PVDR,Mechanosensory,sensory,Posterior Ventral Process D Right
+PVM,Mechanosensory,sensory,Posterior Ventral Microtubule Neuron
+PVNL,Layer 3 interneuron,inter,Posterior Ventral Process N Left
+PVNR,Layer 3 interneuron,inter,Posterior Ventral Process N Right
+PVPL,Layer 3 interneuron,inter,Posterior Ventral Process P Left
+PVPR,Layer 3 interneuron,inter,Posterior Ventral Process P Right
+PVQL,Layer 3 interneuron,inter,Posterior Ventral Process Q Left
+PVQR,Layer 3 interneuron,inter,Posterior Ventral Process Q Right
+PVR,Layer 3 interneuron,inter,Posterior Ventral Process R
+PVT,Layer 2 interneuron,inter,Posterior Ventral Process T
+PVWL,Layer 2 interneuron,inter,Posterior Ventral Process W Left
+PVWR,Layer 2 interneuron,inter,Posterior Ventral Process W Right
+RIAL,Layer 1 interneuron,inter,Ring Interneuron A Left
+RIAR,Layer 1 interneuron,inter,Ring Interneuron A Right
+RIBL,Layer 2 interneuron,inter,Ring Interneuron B Left
+RIBR,Layer 2 interneuron,inter,Ring Interneuron B Right
+RICL,Layer 2 interneuron,inter,Ring Interneuron C Left
+RICR,Layer 2 interneuron,inter,Ring Interneuron C Right
+RID,Layer 1 interneuron,inter,Ring Interneuron D
+RIFL,Layer 3 interneuron,inter,Ring Interneuron F Left
+RIFR,Layer 3 interneuron,inter,Ring Interneuron F Right
+RIGL,Layer 2 interneuron,inter,Ring Interneuron G Left
+RIGR,Layer 2 interneuron,inter,Ring Interneuron G Right
+RIH,Category 4 interneuron,inter,Ring Interneuron H
+RIML,"Layer 1 interneuron; motorneuron in White et al., 1986",motor,Ring Interneuron M Left
+RIMR,"Layer 1 interneuron; motorneuron in White et al., 1986",motor,Ring Interneuron M Right
+RIPL,Linker to pharynx,other,Ring Interneuron P Left
+RIPR,Linker to pharynx,other,Ring Interneuron P Right
+RIR,Category 4 interneuron,inter,Ring Interneuron R
+RIS,Layer 3 interneuron,inter,Ring Interneuron S
+RIVL,Head motor neuron,motor,Ring Interneuron V Left
+RIVR,Head motor neuron,motor,Ring Interneuron V Right
+RMDDL,Head motor neuron,motor,Ring Motor Neuron D Dorsal Left
+RMDDR,Head motor neuron,motor,Ring Motor Neuron D Dorsal Right
+RMDL,Head motor neuron,motor,Ring Motor Neuron D Left
+RMDR,Head motor neuron,motor,Ring Motor Neuron D Right
+RMDVL,Head motor neuron,motor,Ring Motor Neuron D Ventral Left
+RMDVR,Head motor neuron,motor,Ring Motor Neuron D Ventral Right
+RMED,Head motor neuron,motor,Ring Motor Neuron E Dorsal
+RMEL,Head motor neuron,motor,Ring Motor Neuron E Left
+RMER,Head motor neuron,motor,Ring Motor Neuron E Right
+RMEV,Head motor neuron,motor,Ring Motor Neuron E Ventral
+RMFL,Layer 2 interneuron,inter,Ring Motor Neuron F Left
+RMFR,Layer 2 interneuron,inter,Ring Motor Neuron F Right
+RMGL,Layer 2 interneuron,inter,Ring Motor Neuron G Left
+RMGR,Layer 2 interneuron,inter,Ring Motor Neuron G Right
+RMHL,Head motor neuron,motor,Ring Motor Neuron H Left
+RMHR,Head motor neuron,motor,Ring Motor Neuron H Right
+SAADL,Layer 2 interneuron,inter,Sublateral Anterior A Dorsal Left
+SAADR,Layer 2 interneuron,inter,Sublateral Anterior A Dorsal Right
+SAAVL,Layer 2 interneuron,inter,Sublateral Anterior A Ventral Left
+SAAVR,Layer 2 interneuron,inter,Sublateral Anterior A Ventral Right
+SABD,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Anterior B Dorsal
+SABVL,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Anterior B Ventral Left
+SABVR,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Anterior B Ventral Right
+SDQL,Touch,sensory,Sublateral Dorsal Q-cell Derived Left
+SDQR,Touch,sensory,Sublateral Dorsal Q-cell Derived Right
+SIADL,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron A Dorsal Left
+SIADR,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron A Dorsal Right
+SIAVL,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron A Ventral Left
+SIAVR,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron A Ventral Right
+SIBDL,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron B Dorsal Left
+SIBDR,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron B Dorsal Right
+SIBVL,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron B Ventral Left
+SIBVR,"Sublateral motor neuron; interneuron in White et al., 1986",motor,Sublateral Interneuron B Ventral Right
+SMBDL,Sublateral motor neuron,motor,Sublateral Motor Neuron B Dorsal Left
+SMBDR,Sublateral motor neuron,motor,Sublateral Motor Neuron B Dorsal Right
+SMBVL,Sublateral motor neuron,motor,Sublateral Motor Neuron B Ventral Left
+SMBVR,Sublateral motor neuron,motor,Sublateral Motor Neuron B Ventral Right
+SMDDL,Sublateral motor neuron,motor,Sublateral Motor Neuron D Dorsal Left
+SMDDR,Sublateral motor neuron,motor,Sublateral Motor Neuron D Dorsal Right
+SMDVL,Sublateral motor neuron,motor,Sublateral Motor Neuron D Ventral Left
+SMDVR,Sublateral motor neuron,motor,Sublateral Motor Neuron D Ventral Right
+URADL,Head motor neuron,motor,"Unknown Receptor, not Ciliated A Dorsal Left"
+URADR,Head motor neuron,motor,"Unknown Receptor, not Ciliated A Dorsal Right"
+URAVL,Head motor neuron,motor,"Unknown Receptor, not Ciliated A Ventral Left"
+URAVR,Head motor neuron,motor,"Unknown Receptor, not Ciliated A Ventral Right"
+URBL,Category 4 interneuron,inter,"Unknown Receptor, not Ciliated B Left"
+URBR,Category 4 interneuron,inter,"Unknown Receptor, not Ciliated B Right"
+URXL,"O2, CO2, social signals, touch",sensory,"Unknown Receptor, not Ciliated X Left"
+URXR,"O2, CO2, social signals, touch",sensory,"Unknown Receptor, not Ciliated X Right"
+URYDL,Cephalic,sensory,"Unknown Receptor, not Ciliated Y Dorsal Left"
+URYDR,Cephalic,sensory,"Unknown Receptor, not Ciliated Y Dorsal Right"
+URYVL,Cephalic,sensory,"Unknown Receptor, not Ciliated Y Ventral Left"
+URYVR,Cephalic,sensory,"Unknown Receptor, not Ciliated Y Ventral Right"
+VA1,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 1
+VA10,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 10
+VA11,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 11
+VA12,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 12
+VA2,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 2
+VA3,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 3
+VA4,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 4
+VA5,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 5
+VA6,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 6
+VA7,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 7
+VA8,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 8
+VA9,Ventral cord motor neuron,motor,Ventral A-type Motor Neuron 9
+VB1,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 1
+VB10,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 10
+VB11,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 11
+VB2,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 2
+VB3,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 3
+VB4,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 4
+VB5,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 5
+VB6,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 6
+VB7,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 7
+VB8,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 8
+VB9,Ventral cord motor neuron,motor,Ventral B-type Motor Neuron 9
+VC1,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 1
+VC2,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 2
+VC3,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 3
+VC4,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 4
+VC5,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 5
+VC6,Hermaphrodite specific motor neuron,motor,Ventral C-type Motor Neuron 6
+VD1,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 1
+VD10,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 10
+VD11,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 11
+VD12,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 12
+VD13,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 13
+VD2,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 2
+VD3,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 3
+VD4,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 4
+VD5,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 5
+VD6,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 6
+VD7,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 7
+VD8,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 8
+VD9,Ventral cord motor neuron,motor,Ventral D-type Motor Neuron 9
