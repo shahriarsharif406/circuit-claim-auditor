@@ -41,12 +41,10 @@ def build_scene(paths, neurons, role_colors, removed=(), before_paths=None, src=
     nodes, pos = [], {}
     for i, ns in layers.items():
         n = len(ns)
-        r = 0 if n == 1 else 1.5 + 0.3 * n
         for j, name in enumerate(ns):
-            ang = 2 * math.pi * j / max(n, 1) + i * 0.8
-            x = (i - (n_layers - 1) / 2) * spacing
-            y = r * math.sin(ang)
-            z = r * math.cos(ang) * 0.8
+            x = (i - (n_layers - 1) / 2) * 5.2
+            y = -(j - (n - 1) / 2) * 2.4
+            z = 1.1 * math.sin(j * 1.9 + i * 1.3)
             if name in pos:
                 continue
             pos[name] = (x, y, z)
@@ -166,7 +164,7 @@ DATA.edges.forEach((e,idx)=>{
  const dir=B.pos.clone().sub(A.pos);const len=dir.length();dir.normalize();
  const a=A.pos.clone().addScaledVector(dir,A.r+.05),b=B.pos.clone().addScaledVector(dir,-(B.r+.12));
  const side=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0));if(side.length()<.1)side.set(0,0,1);side.normalize();
- const bow=(chem?1:-1)*.35+((idx%3)-1)*.08;
+ const bow=(chem?1:-1)*.12+((idx%3)-1)*.05;
  const mid=a.clone().add(b).multiplyScalar(.5).addScaledVector(side,bow*Math.min(len,5)*.5).add(new THREE.Vector3(0,.15*(chem?1:-1),0));
  const curve=new THREE.CatmullRomCurve3([a,mid,b]);
  const rad=Math.min(.06,.02+.008*Math.log2(e.w+1));
@@ -185,7 +183,7 @@ DATA.edges.forEach((e,idx)=>{
 const box=new THREE.Box3();DATA.nodes.forEach(n=>box.expandByPoint(new THREE.Vector3(...n.p)));
 const ctr=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
 root.position.sub(ctr);
-let th=.5,ph_=1.25,auto=true,dist=Math.max(size.x*.85,size.y*1.6,size.z*1.6,9)+4;
+let th=0,ph_=1.38,auto=true,dist=Math.max(size.x*.95,size.y*1.5,9)+5;
 const baseDist=dist;
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();
@@ -204,7 +202,7 @@ function hover(){ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(pi
 let t0=performance.now();
 function frame(now){
  const t=Math.max(0,(now-t0)/1000);
- if(auto&&!drag)th=.55+.85*Math.sin(t*.3);
+ if(auto&&!drag)th=.65*Math.sin(t*.35);
  place();
  somas.forEach(s=>{const k=1+.035*Math.sin(t*1.6+s.ph);s.soma.scale.set(k,k,k);});
  pulses.forEach(p=>{p.m.position.copy(p.curve.getPoint(((t*p.sp+p.off)%1+1)%1));});
