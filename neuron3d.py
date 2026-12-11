@@ -37,14 +37,19 @@ def build_scene(paths, neurons, role_colors, removed=(), before_paths=None, src=
                     layers[i].sort()
                 ghosts.add(n)
                 break
-    spacing = 4.6
+    maxn = max((len(v) for v in layers.values()), default=1)
+    dense = maxn > 6
+    dy = 2.4 if not dense else max(1.15, 13.0 / maxn)
+    height = (maxn - 1) * dy
+    spacing = 5.2 if n_layers < 2 else max(5.2, min(15.0, 1.7 * height / (n_layers - 1)))
+    zamp = 1.1 if not dense else 2.4
     nodes, pos = [], {}
     for i, ns in layers.items():
         n = len(ns)
         for j, name in enumerate(ns):
-            x = (i - (n_layers - 1) / 2) * 5.2
-            y = -(j - (n - 1) / 2) * 2.4
-            z = 1.1 * math.sin(j * 1.9 + i * 1.3)
+            x = (i - (n_layers - 1) / 2) * spacing
+            y = -(j - (n - 1) / 2) * dy
+            z = zamp * math.sin(j * 1.9 + i * 1.3)
             if name in pos:
                 continue
             pos[name] = (x, y, z)
@@ -67,7 +72,7 @@ def build_scene(paths, neurons, role_colors, removed=(), before_paths=None, src=
                 continue
             seen.add(key)
             edges.append({"a": a, "b": b, "kind": kind, "w": int(w or 1)})
-    return {"nodes": nodes, "edges": edges}
+    return {"nodes": nodes, "edges": edges, "dense": dense}
 
 
 _TEMPLATE = r"""
@@ -116,7 +121,7 @@ function label(text,color,scale){const cv=document.createElement('canvas');const
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false,transparent:true}));s.scale.set(w/512*2.2*scale,.55*scale,1);s.renderOrder=10;return s;}
 
 const nodes={},somas=[],pickables=[];
-const many=DATA.nodes.length>12;
+const many=DATA.nodes.length>12;const SC=DATA.dense?.7:1;
 const root=new THREE.Group();scene.add(root);
 
 function addDendrites(g,col,rand,r){
@@ -134,13 +139,13 @@ function addDendrites(g,col,rand,r){
  }
  for(let i=0;i<prim;i++){
   const d=new THREE.Vector3(rand()*2-1,rand()*2-1,rand()*2-1).normalize();
-  branch(d.clone().multiplyScalar(r*.85),d,.55+rand()*.35,.062,1);
+  branch(d.clone().multiplyScalar(r*.85),d,(.55+rand()*.35)*SC,.062*SC,1);
  }
 }
 DATA.nodes.forEach(n=>{
  const rand=rng(n.id);const g=new THREE.Group();g.position.set(...n.p);
  const col=new THREE.Color(n.ghost?'#9AA5A0':n.col);
- const r=n.end?.52:.42;
+ const r=(n.end?.52:.42)*SC;
  const geo=n.ghost?new THREE.SphereGeometry(r,14,10):new THREE.SphereGeometry(r,48,32);const pa=geo.attributes.position;
  const ph=[rand()*6,rand()*6,rand()*6];
  for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i);
@@ -153,7 +158,7 @@ DATA.nodes.forEach(n=>{
   const nuc=new THREE.Mesh(new THREE.SphereGeometry(r*.38,16,12),new THREE.MeshStandardMaterial({color:0xffffff,emissive:col,emissiveIntensity:.5,transparent:true,opacity:.75}));g.add(nuc);
   addDendrites(g,col,rand,r);pickables.push(soma);somas.push({soma,ph:ph[0]});
  }
- const lab=label(n.ghost?n.id+' ✕ removed':n.id,n.ghost?'#C62F12':'#10231C',n.end?1.15:1);lab.position.set(0,r+.62,0);g.add(lab);
+ const lab=label(n.ghost?n.id+' ✕ removed':n.id,n.ghost?'#C62F12':'#10231C',(n.end?1.15:1)*(DATA.dense?.85:1));lab.position.set(0,r+.62*SC+.1,0);g.add(lab);
  root.add(g);nodes[n.id]={pos:new THREE.Vector3(...n.p),r:r};
 });
 
