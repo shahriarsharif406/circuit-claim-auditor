@@ -44,7 +44,11 @@ def draw(paths, removed=(), title="", before=None, src=None, dst=None, key="v"):
     view = st.radio("View", ["3D neurons", "Flat map"], horizontal=True, key="view_" + key, label_visibility="collapsed")
     if view == "3D neurons":
         scene = neuron3d.build_scene(paths, A.neurons, ROLE_COL, removed=removed, before_paths=before, src=src, dst=dst)
-        components.html(neuron3d.scene_html(scene, ROLE_COL), height=580)
+        page = neuron3d.scene_html(scene, ROLE_COL).strip()
+        if hasattr(st, "iframe"):
+            st.iframe(page, height=580)
+        else:
+            components.html(page, height=580)
         st.caption("Each cell is drawn as a neuron (soma + branches); the branch shapes are decorative, not real morphology. "
                    "Tubes are the structural hops returned by Relate: amber with arrowhead = chemical synapse, green with ring = gap junction. "
                    "Colour = coarse role: sensory, interneuron, motor.")
