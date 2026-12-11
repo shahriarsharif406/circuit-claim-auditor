@@ -39,69 +39,16 @@ PRESETS = {
 def card(cls, big, small):
     st.markdown(f'<div class="card {cls}"><div class="big">{big}</div><div class="small">{small}</div></div>', unsafe_allow_html=True)
 
-def draw3d_map(paths, removed=(), before=None):
-    """The original layered map (one column per hop), as an interactive 3D Plotly scene."""
-    import math
-    layers = {}
-    for p in paths:
-        for i, n in enumerate(p["neurons"]):
-            layers.setdefault(i, [])
-            if n not in layers[i]: layers[i].append(n)
-    ghosts = []
-    nl = max(layers) + 1
-    for n in removed:
-        for p in (before or []):
-            if n in p["neurons"]:
-                i = min(max(p["neurons"].index(n), 1), max(nl - 2, 0)) if nl > 2 else 0
-                if n not in layers.get(i, []): layers.setdefault(i, []).append(n)
-                ghosts.append(n); break
-    pos = {}
-    for i, ns in layers.items():
-        ns.sort()
-        for j, n in enumerate(ns):
-            pos[(i, n)] = (i, 0.9 * math.sin(j * 1.9 + i * 1.3), -(j - (len(ns) - 1) / 2))
-    fig = go.Figure()
-    seen = set()
-    ex, ey, ez = [], [], []
-    for p in paths:
-        for i in range(len(p["neurons"]) - 1):
-            a, b = (i, p["neurons"][i]), (i + 1, p["neurons"][i + 1])
-            if (a, b) in seen: continue
-            seen.add((a, b))
-            ex += [pos[a][0], pos[b][0], None]; ey += [pos[a][1], pos[b][1], None]; ez += [pos[a][2], pos[b][2], None]
-    fig.add_trace(go.Scatter3d(x=ex, y=ey, z=ez, mode="lines", line=dict(width=4, color="#10231C"), hoverinfo="skip", showlegend=False))
-    live = [(k, v) for k, v in pos.items() if k[1] not in ghosts or any(k[1] in p["neurons"] for p in paths)]
-    fig.add_trace(go.Scatter3d(
-        x=[v[0] for k, v in live], y=[v[1] for k, v in live], z=[v[2] for k, v in live], mode="markers+text",
-        text=[k[1] for k, v in live], textposition="top center", textfont=dict(size=13, color="#10231C"),
-        marker=dict(size=11, color=[ROLE_COL.get(A.neurons[k[1]]["role"], "#6B7280") for k, v in live], line=dict(width=3, color="#10231C")),
-        hovertext=[f"{A.neurons[k[1]]['cell_type']}<br>{A.neurons[k[1]]['description']}" for k, v in live], hoverinfo="text", showlegend=False))
-    gh = [(k, v) for k, v in pos.items() if k[1] in ghosts and not any(k[1] in p["neurons"] for p in paths)]
-    if gh:
-        fig.add_trace(go.Scatter3d(x=[v[0] for k, v in gh], y=[v[1] for k, v in gh], z=[v[2] for k, v in gh], mode="markers+text",
-            text=[k[1] + " ✕ removed" for k, v in gh], textposition="top center", textfont=dict(size=12, color="#C62F12"),
-            marker=dict(size=11, color="rgba(255,79,46,.25)", symbol="circle", line=dict(width=3, color="#FF4F2E")), hoverinfo="skip", showlegend=False))
-    ax = dict(visible=False, showbackground=False)
-    fig.update_layout(height=600, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor="rgba(0,0,0,0)",
-                      scene=dict(xaxis=ax, yaxis=ax, zaxis=ax, bgcolor="rgba(255,255,255,0)", aspectmode="manual",
-                                 aspectratio=dict(x=max(2.2, 1.5 * nl), y=0.9, z=1.5),
-                                 camera=dict(eye=dict(x=0.55, y=-2.4, z=0.45), center=dict(x=0, y=0, z=0))))
-    st.plotly_chart(fig, width="stretch")
-    st.caption("Same map as before, now in 3D: drag to rotate. Columns = hops. Colour = coarse role: 🟠 sensory  🔵 interneuron  🟣 motor.")
-
 def draw(paths, removed=(), title="", before=None, src=None, dst=None, key="v"):
     """Draw the Relate result rows: as 3D neurons (default) or a flat layered map."""
-    view = st.radio("View", ["3D map", "3D neuron cells", "Flat map"], horizontal=True, key="view_" + key, label_visibility="collapsed")
-    if view == "3D map":
-        draw3d_map(paths, removed, before)
-        return
-    if view == "3D neuron cells":
+    view = st.radio("View", ["3D circuit", "Flat map"], horizontal=True, key="view_" + key, label_visibility="collapsed")
+    if view == "3D circuit":
         scene = neuron3d.build_scene(paths, A.neurons, ROLE_COL, removed=removed, before_paths=before, src=src, dst=dst)
         page = neuron3d.scene_html(scene, ROLE_COL).strip()
         if hasattr(st, "iframe"):
-            st.iframe(page, height=580)
+            st.iframe(page, height=640)
         else:
-            components.html(page, height=580)
+            components.html(page, height=640)
         st.caption("Each cell is drawn as a neuron (soma + branches); the branch shapes are decorative, not real morphology. "
                    "Tubes are the structural hops returned by Relate: amber with arrowhead = chemical synapse, green with ring = gap junction. "
                    "Colour = coarse role: sensory, interneuron, motor.")
@@ -139,8 +86,17 @@ def draw(paths, removed=(), title="", before=None, src=None, dst=None, key="v"):
     st.plotly_chart(fig, width="stretch")
     st.caption("Colour = coarse role from the cell-type label:  🟠 sensory  🔵 interneuron  🟣 motor.  Columns = hops.")
 
-st.markdown("""<div class="hero"><h1>🧪 Circuit Claim Auditor</h1>
-<p>Test a claim about the <i>C. elegans</i> wiring diagram. Structural paths only — every number comes from a Cypher query on an embedded Relate store, and you can read the query.</p></div>""", unsafe_allow_html=True)
+def hero():
+    r, _ = A.paths("ASHL", "DA3", limit=12)
+    sc = neuron3d.build_scene(r["paths"], A.neurons, ROLE_COL, src="ASHL", dst="DA3")
+    page = neuron3d.scene_html(sc, ROLE_COL, hero=("Circuit Claim <b>Auditor</b>",
+            "Test a claim about the C. elegans wiring diagram. Structural paths only: every number comes from a Cypher query on an embedded Relate store.")).strip()
+    if hasattr(st, "iframe"):
+        st.iframe(page, height=250)
+    else:
+        components.html(page, height=250)
+
+hero()
 
 n_nodes, rel = A.counts()
 with st.sidebar:
