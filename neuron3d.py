@@ -204,7 +204,7 @@ function hover(){ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(pi
 let t0=performance.now();
 function frame(now){
  const t=Math.max(0,(now-t0)/1000);
- if(auto&&!drag)th+=.0035;
+ if(auto&&!drag)th=.55+.85*Math.sin(t*.3);
  place();
  somas.forEach(s=>{const k=1+.035*Math.sin(t*1.6+s.ph);s.soma.scale.set(k,k,k);});
  pulses.forEach(p=>{p.m.position.copy(p.curve.getPoint(((t*p.sp+p.off)%1+1)%1));});
